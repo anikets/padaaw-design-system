@@ -9,6 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:watch": "node --watch scripts/build-tokens.mjs",
     "build-storybook": "storybook build"
   },
   "dependencies": {
