@@ -1,0 +1,11 @@
+{
+  "note": "Snappy, not floaty: things land fast and stop hard, like a poster cut. Kept apart from tokens.json because the Claude design system format has no motion family.",
+  "tokens": [
+    { "name": "duration-fast", "value": "100ms", "usage": "Hover and press feedback." },
+    { "name": "duration-base", "value": "180ms", "usage": "Menus, toggles, card lift." },
+    { "name": "duration-slow", "value": "320ms", "usage": "Lower thirds and titles entering on video." },
+    { "name": "duration-route", "value": "1000ms", "usage": "The route line drawing between two photo stops." },
+    { "name": "ease-out", "value": "cubic-bezier(0.2, 0.9, 0.1, 1)", "usage": "Things arriving. Default." },
+    { "name": "ease-in-out", "value": "cubic-bezier(0.7, 0, 0.2, 1)", "usage": "Camera moves along the route." }
+  ]
+}
