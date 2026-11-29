@@ -1,94 +1,89 @@
+// Builds src/styles/tokens.css from tokens/tokens.json and tokens/motion.json.
+//
+// Output, in this order:
+//   :root, [data-theme="light"] { colour and shadow tokens for the first theme }
+//   [data-theme="dark"]         { only the tokens that differ, plus aliases }
+//   :root                       { fonts, spacing, radius, layout, motion }
+//
+// tokens.css is generated and gitignored: tokens.json is the only source of truth.
+// Run: npm run tokens (it also runs before storybook, test and build).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// const fs = require("fs");
-// const path = require("path");
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const tokensPath = path.join(root, 'tokens/tokens.json');
+const motionPath = path.join(root, 'tokens/motion.json');
+const outPath = path.join(root, 'src/styles/tokens.css');
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const filePath = path.join(__dirname, '../tokens/tokens.json');
-
-const tokenToStr = (token, fallbackTokens, theme = 'light') => {
-    let str = '';
-    if (!token.value[theme].startsWith('{')) {
-        str = `--${token.name}: ${token.value[theme]}; `;
-    } else {
-        // handle reference
-        // remove first and last character from the name
-        const referenceName = token.value[theme].slice(1, -1);
-        const referenceToken = fallbackTokens.find(t => t.name === referenceName);
-        if (referenceToken) {
-            str = `--${token.name}: ${referenceToken.value[theme]}; `;
-        } else {
-            console.warn(`Reference token not found for ${token.value[theme]} in ${token.name} `);
-        }
-    }
-    return str;
+// Sync reads and writes keep a build script simple: one straight path, and any
+// error stops the script with a non-zero exit code, so `npm run storybook`
+// and CI stop too instead of carrying on with a stale tokens.css.
+const readJson = (file) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    throw new Error(`Could not read ${path.relative(root, file)}: ${error.message}`);
+  }
 };
 
-fs.readFile(filePath, 'utf8', (err, data) => {
-  if (err) {
-    console.error('Error reading the file:', err);
-    return;
+const tokens = readJson(tokensPath);
+const motion = readJson(motionPath);
+
+const themeIds = tokens.color.themes.map((theme) => theme.id);
+const [firstTheme] = themeIds;
+
+// A value is either one string for every theme, or an object keyed by theme id.
+// A theme without its own value falls back to the first theme.
+const valueFor = (token, theme) =>
+  typeof token.value === 'string' ? token.value : (token.value[theme] ?? token.value[firstTheme]);
+
+// "{summit}" -> "var(--summit)". Pointing at the variable (rather than copying
+// #ffb000) keeps the link alive in the browser: if anything overrides --summit
+// at runtime, --route follows. It also handles aliases of aliases for free.
+const ALIAS = /^\{([A-Za-z0-9_.-]+)\}$/;
+const themed = [...tokens.color.tokens, ...(tokens.shadow?.tokens ?? [])];
+const themedNames = new Set(themed.map((token) => token.name));
+
+const toCss = (value, tokenName) => {
+  const match = ALIAS.exec(value);
+  if (!match) return value;
+  if (!themedNames.has(match[1])) throw new Error(`--${tokenName} points at {${match[1]}}, which doesn't exist`);
+  return `var(--${match[1]})`;
+};
+
+const declaration = (name, value) => `  --${name}: ${value};`;
+const block = (selector, lines) => `${selector} {\n${lines.join('\n')}\n}`;
+
+// Theme blocks. The first theme declares everything; later themes only what differs.
+const themeBlocks = themeIds.map((theme, index) => {
+  const lines = [`  color-scheme: ${theme === 'dark' ? 'dark' : 'light'};`];
+  for (const token of themed) {
+    const value = valueFor(token, theme);
+    const isAlias = ALIAS.test(value);
+    if (index > 0 && !isAlias && value === valueFor(token, firstTheme)) continue;
+    lines.push(declaration(token.name, toCss(value, token.name)));
   }
-
-  let parsedData = {};
-  try {
-    parsedData.colorTokens = JSON.parse(data).color.tokens;
-    parsedData.typeFamilies = JSON.parse(data).type.families;
-    parsedData.typeGroups = JSON.parse(data).type.groups;
-    parsedData.spacingTokens = JSON.parse(data).spacing.tokens;
-    parsedData.radiusTokens = JSON.parse(data).radius.tokens;
-    parsedData.shadowTokens = JSON.parse(data).shadow.tokens;
-    parsedData.layoutTokens = JSON.parse(data).layout.tokens;
-  } catch (parseError) {
-    console.error('Error parsing JSON:', parseError);
-  }
-  const filePathToWrite = path.join(__dirname, '../src/styles/tokens.css');
-  let rootAndLight = ':root, [data-theme="light"] { ';
-  let dark = '[data-theme="dark"] { ';
-  let root = ':root { ';
-
-  const { colorTokens, shadowTokens, typeFamilies } = parsedData;
-  colorTokens.forEach((token) => {
-    const tokenString = tokenToStr(token, colorTokens);
-    if (tokenString) {
-        rootAndLight += tokenString;
-    }
-  });
-  shadowTokens.forEach((token) => {
-    const tokenString = tokenToStr(token, shadowTokens);
-    if (tokenString) {
-        rootAndLight += tokenString;
-    }
-  });
-  rootAndLight += '}\n';
-
-  colorTokens.forEach((token) => {
-    const tokenString = tokenToStr(token, colorTokens, 'dark');
-    if (tokenString) {
-        dark += tokenString;
-    }
-  });
-  shadowTokens.forEach((token) => {
-    const tokenString = tokenToStr(token, shadowTokens, 'dark');
-    if (tokenString) {
-        dark += tokenString;
-    }
-  });
-  dark += '}\n';
-
-  Object.entries(parsedData.typeFamilies).forEach(([key, value]) => {
-    root += `--font-family-${key}: ${value}; `;
-  });
-  root += '}\n';
-
-  const newFileStr = `${rootAndLight}\n\n${dark}\n\n${root}\n`;
-  fs.writeFile(filePathToWrite, newFileStr, (err) => {
-    if (err) {
-      console.error('Error writing the file:', err);
-      return;
-    }
-    console.info(`${filePathToWrite} file written successfully!`);
-  });
+  const selector = index === 0 ? `:root,\n[data-theme="${theme}"]` : `[data-theme="${theme}"]`;
+  return block(selector, lines);
 });
+
+// Theme-independent tokens. Font families use --font-<key> so the names match
+// what the Padaaw design system in Claude generates from the same file.
+const flatFamilies = ['spacing', 'radius', 'layout'];
+const staticLines = [
+  ...Object.entries(tokens.type.families).map(([key, stack]) => declaration(`font-${key}`, stack)),
+  ...flatFamilies.flatMap((family) => (tokens[family]?.tokens ?? []).map((t) => declaration(t.name, t.value))),
+  ...motion.tokens.map((t) => declaration(t.name, t.value)),
+];
+
+const css = [
+  '/* Generated by scripts/build-tokens.mjs from tokens/tokens.json and tokens/motion.json. Do not edit. */',
+  ...themeBlocks,
+  block(':root', staticLines),
+  '',
+].join('\n\n');
+
+fs.mkdirSync(path.dirname(outPath), { recursive: true });
+fs.writeFileSync(outPath, css);
+console.log(`tokens: wrote ${path.relative(root, outPath)} (${themed.length} themed, ${staticLines.length} static)`);

@@ -3,15 +3,24 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "storybook": "storybook dev -p 6006",
     "tokens": "node scripts/build-tokens.mjs",
-    "tokens:watch": "node --watch scripts/build-tokens.mjs",
-    "build-storybook": "storybook build"
+    "tokens:watch": "node --watch-path=tokens --watch-path=scripts scripts/build-tokens.mjs",
+    "prepare": "npm run tokens",
+    "prestorybook": "npm run tokens",
+    "storybook": "storybook dev -p 6006",
+    "prebuild-storybook": "npm run tokens",
+    "build-storybook": "storybook build",
+    "pretest": "npm run tokens",
+    "test": "vitest",
+    "prebuild": "npm run tokens"
   },
   "dependencies": {
     "react": "^19.3.1",

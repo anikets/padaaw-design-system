@@ -25,3 +25,6 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Generated from tokens/tokens.json by npm run tokens
+src/styles/tokens.css
