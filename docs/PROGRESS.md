@@ -1,0 +1,99 @@
+# Progress and next steps
+
+Last updated: 29 Nov 2026.
+
+Goal: build the Padaaw design system (tokens, React components, Storybook) **by hand, to learn Storybook properly**. Aniket writes the code; Claude explains each concept, gives a short spec, then reviews. See `CLAUDE.md` for the working agreement and `docs/BRAND.md` for the brand decisions.
+
+Workflow per step: new branch `step-N-<name>` from `main` → build → push → Claude opens a PR and reviews → merge.
+
+## Stack
+React 19, TypeScript 7 (native compiler, `strict` on), Vite 8, Storybook 10 (`@storybook/react-vite`) with addons docs, a11y, vitest, chromatic and mcp. Styling: **CSS Modules + CSS variables** from tokens. Node 24 (`.nvmrc`). Lint: oxlint.
+
+## Done
+
+### Step 1: scaffold (merged)
+- Vite `react-ts` template + `npx storybook@10 init`; example stories and the Vite demo app removed.
+- `strict: true` in `tsconfig.app.json`; dependencies pinned (no `"latest"`); `.nvmrc`.
+- `tokens/tokens.json` (colour themes light and dark, type, spacing, radius, shadow, layout) and `tokens/motion.json` at the repo root. The JSON uses the list shape `{ name, value, usage }` that the Padaaw design system in Claude reads, so the same file can be copied there.
+
+### Step 2: tokens to CSS variables (PR #1, merged)
+- `scripts/build-tokens.mjs` (plain Node, no deps) writes `src/styles/tokens.css`:
+  - `:root, [data-theme="light"]` with every colour and shadow token
+  - `[data-theme="dark"]` with only what differs, plus aliases
+  - `:root` with `--font-display|sans|deva`, spacing, radius, layout, motion
+  - Aliases like `"{summit}"` become `var(--summit)`; a missing alias target fails the script.
+- `src/styles/tokens.css` is **gitignored** (decision: `tokens.json` is the single source of truth). It is generated on `prepare` (every `npm install`) and before `storybook`, `build-storybook`, `test` and `build`. `npm run tokens:watch` rebuilds on changes in `tokens/` or `scripts/`.
+- `.storybook/preview.tsx` imports `tokens.css`.
+
+### Step 3: theme switcher (branch `step-3-theme-switcher`, verified working, not yet committed)
+- `globalTypes.theme` toolbar (Light/Dark, sun/moon icons, `dynamicTitle`), `initialGlobals: { theme: 'light' }`.
+- `withTheme` decorator typed with `Decorator`, sets `document.documentElement.dataset.theme`.
+- `.storybook/preview-head.html` loads Teko 600, Plus Jakarta Sans 400/500/600/700, Mukta 400/600.
+- `src/TestBtn.tsx` + `src/TestBtn.stories.tsx`: throwaway so Storybook has at least one story. Delete in step 4.
+- Verified: build passes, story indexed, toggling the global flips `--bg` and `color-scheme`.
+
+**To finish step 3:** shorten the `globalTypes.theme.description` to "Colour theme", remove the comments copied from Storybook docs, add a trailing newline (consider an `.editorconfig` with `insert_final_newline = true`), commit, push, PR.
+
+Lessons so far:
+- A CSF file needs at least one **named export** (a story); only a default export gives "check your stories field".
+- `globalTypes`, `initialGlobals` and `decorators` are top-level keys of the preview object, not inside `parameters`.
+- `preview-head.html` must be `.html` and contain only head tags.
+- Layout around stories belongs in `parameters.layout`, not in a decorator wrapper.
+
+## Next steps
+
+### Step 4: Button (first real component)
+Folder `src/components/Button/`: `Button.tsx`, `Button.module.css`, `Button.stories.tsx`, `index.ts`.
+- Props: `variant` = primary (ink fill) | secondary (outline, `line-strong` border) | summit (amber fill, `on-summit` text) | ghost; `size` = s | m | l (min height 36 / 44 / 56 px); `icon?`; `fullWidth?`; `href?` renders a real `<a>`, otherwise `<button type="button">`.
+- Styles use only `var(--...)`: label is `button` type style (Jakarta 700, 16/20), `radius-s` (2 px), focus ring 2 px `--focus` with 2 px offset, hover via `bg-raised` or darker fills, `duration-fast` + `ease-out`.
+- Stories: Primary, Secondary, Summit, Ghost, Sizes, AsLink, Disabled. `args` + `argTypes` (inline-radio controls), `onClick: fn()` from `storybook/test`.
+- JSDoc on every prop (shows in the autodocs table). Add `tags: ['autodocs']` globally in `preview.tsx`.
+- Delete `TestBtn`. Set `parameters.layout: 'centered'` globally.
+- Concepts: CSS Modules, args and controls, actions, autodocs, `satisfies Meta<typeof Button>`, `StoryObj<typeof meta>`.
+
+### Step 5: Foundations docs
+- Extend `build-tokens.mjs` to emit one utility class per type style (`.pd-text-h1`, `.pd-text-video-title`...), with `text-transform: uppercase` for Teko titles and labels.
+- Optionally also emit `src/tokens/tokens.ts` (typed values) for docs blocks and canvas/WebGL code.
+- MDX pages in `src/docs/`: Introduction, Colours (table with light and dark swatches + usage), Typography (specimen per style), Spacing and shape. Small React doc blocks that read the tokens; wrap them in `<Unstyled>`.
+- Enable GitHub-style tables in MDX with `remark-gfm` via the addon-docs `mdxPluginOptions`.
+- Optional: brand the Storybook UI and docs with `storybook/theming` `create()` (manager.ts + `parameters.docs.theme`).
+
+### Step 6: Logo
+- `src/components/Logo/` with variants `mark | lockup | app-icon`, tones `ink | inverse | overlay | brand`, `accent` (amber dot), `size`, `title` (empty = decorative).
+- The route is a real cut-out: an SVG `<mask>` with a unique id per instance (`useId`). Under 24 px switch to a simplified favicon drawing.
+- Keep the geometry in one JSON file and generate `public/brand/*.svg` from it with a script, so files and component never drift. The wordmark needs outlined glyphs from Plus Jakarta Sans ExtraBold (fontTools can export them).
+- Mark geometry (120 x 120 grid): mountain `M12 96 L 42 46 L 58 66 L 76 30 L 108 96 Z` (fill + 10 px round-join stroke), route `M30 100 C 44 92, 44 78, 58 72 C 70 66, 70 48, 76 36` (7 px), summit circle at 76,30 r 7 with a 3.5 px gap.
+
+### Step 7: Tag, Stat, TrekCard
+- Tag: tones neutral | summit | success | danger | overlay; `label` type style; sharp corners.
+- Stat: label + value + unit, figures in Teko (`stat`, `stat-sm`); sizes compact | web | video; Indian digit grouping (`toLocaleString('en-IN')`).
+- TrekCard: photo (4:3), difficulty Tag (word + colour, never colour alone), title (Teko caps), region, three Stats; optional `href` as a stretched link.
+
+### Step 8: video and social
+- `src/formats.ts` with the canvases and safe zones from `docs/BRAND.md`.
+- LowerThird: amber eyebrow with a summit dot, place name, one line of figures, on `overlay-scrim`, sized for 1080 px canvases, enters with `duration-slow`.
+- SocialPost: real pixel size per format, photo full bleed, white lockup top left, optional partner logo top right, bottom panel; `scale` prop for previews; `showSafeZone` guide.
+- Stories use `parameters.layout: 'fullscreen'` and scaled frames.
+
+### Step 9: testing
+- Interaction tests with `play` functions (click Button, check the action fired).
+- Run stories as browser tests with `addon-vitest` (already configured in `vite.config.ts`; needs `npx playwright install chromium`). Add a `test` script.
+- Switch `parameters.a11y.test` from `'todo'` to `'error'`.
+- Optional: a contrast check script for the token pairs (fails if any pair drops below AA).
+
+### Step 10: library build
+- Vite library mode (ES module, externals react/react-dom), type declarations, `package.json` `exports` for the components and `tokens.css`; replace the current `build` script (`tsc -b && vite build` is the app build).
+- README: install, fonts link, usage, scripts.
+
+### After the build (Claude)
+- Fill the Padaaw design system in Claude (already created, empty) from the repo: tokens.json, README brand book, logo files, component previews.
+
+### Optional extras
+- Indiahikes white-label theme: another entry in `color.themes` overriding a few tokens, plus a toolbar item. No component changes.
+- Visual regression with Chromatic (addon already installed).
+- Publish Storybook to GitHub Pages.
+
+## Gotchas
+- TypeScript 7: Storybook's default docgen does not need the TS API, but if autodocs prop tables ever come up empty, check this first.
+- `src/styles/tokens.css` is generated; if Storybook shows unstyled stories after a fresh clone, run `npm run tokens`.
+- `npm run build` fails with "No inputs were found" until `src/` has TypeScript (fixed in step 4) and will be replaced in step 10.
