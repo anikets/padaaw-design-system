@@ -25,14 +25,14 @@
     "vite": "^8.4.0",
     "storybook": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
-    "@chromatic-com/storybook": "latest",
+    "@chromatic-com/storybook": "5.6.0",
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-mcp": "^10.6.9",
-    "vitest": "latest",
-    "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
-    "playwright": "latest"
+    "vitest": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "1.65.1"
   }
 }
