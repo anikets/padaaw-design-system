@@ -21,7 +21,9 @@ const preview: Preview = {
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
       test: 'todo'
-    }
+    },
+
+    layout: 'centered',
   },
 
   initialGlobals: {
@@ -30,23 +32,22 @@ const preview: Preview = {
 
   globalTypes: {
     theme: {
-      description: 'Theme color',
+      description: 'Colour theme',
       toolbar: {
-        // The label to show for this toolbar item
         title: 'Theme',
         icon: 'circlehollow',
-        // Array of plain string values or MenuItem shape (see below)
         items: [
           {value: 'light', title: 'Light', icon: 'sun'},
           {value: 'dark', title: 'Dark', icon: 'moon'},
         ],
-        // Change title based on selected value (recommended for consistency with the Storybook UI)
         dynamicTitle: true,
       },
     }
   },
 
   decorators: [withTheme],
+
+  tags: ['autodocs'],
 };
 
 export default preview;
