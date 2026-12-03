@@ -1,6 +1,6 @@
 # Progress and next steps
 
-Last updated: 29 Nov 2026.
+Last updated: 3 Dec 2026.
 
 Goal: build the Padaaw design system (tokens, React components, Storybook) **by hand, to learn Storybook properly**. Aniket writes the code; Claude explains each concept, gives a short spec, then reviews. See `CLAUDE.md` for the working agreement and `docs/BRAND.md` for the brand decisions.
 
@@ -25,31 +25,33 @@ React 19, TypeScript 7 (native compiler, `strict` on), Vite 8, Storybook 10 (`@s
 - `src/styles/tokens.css` is **gitignored** (decision: `tokens.json` is the single source of truth). It is generated on `prepare` (every `npm install`) and before `storybook`, `build-storybook`, `test` and `build`. `npm run tokens:watch` rebuilds on changes in `tokens/` or `scripts/`.
 - `.storybook/preview.tsx` imports `tokens.css`.
 
-### Step 3: theme switcher (branch `step-3-theme-switcher`, verified working, not yet committed)
+### Step 3: theme switcher (PR #2, merged)
 - `globalTypes.theme` toolbar (Light/Dark, sun/moon icons, `dynamicTitle`), `initialGlobals: { theme: 'light' }`.
 - `withTheme` decorator typed with `Decorator`, sets `document.documentElement.dataset.theme`.
 - `.storybook/preview-head.html` loads Teko 600, Plus Jakarta Sans 400/500/600/700, Mukta 400/600.
-- `src/TestBtn.tsx` + `src/TestBtn.stories.tsx`: throwaway so Storybook has at least one story. Delete in step 4.
 - Verified: build passes, story indexed, toggling the global flips `--bg` and `color-scheme`.
+- Leftovers tidied in step 4: description "Colour theme", copied docs comments removed, trailing newline. `.editorconfig` now has `root = true` and a `[*]` section (a property outside a section is ignored).
 
-**To finish step 3:** shorten the `globalTypes.theme.description` to "Colour theme", remove the comments copied from Storybook docs, add a trailing newline (consider an `.editorconfig` with `insert_final_newline = true`), commit, push, PR.
+### Step 4: Button (branch `step-4-button`)
+- `src/components/Button/`: `Button.tsx`, `Button.module.css`, `Button.stories.tsx`, `index.ts`.
+- Props: `text`, `variant` (primary | secondary | summit | ghost), `size` (s | m | l, min height 36 / 44 / 56 px), `icon` (decorative, `aria-hidden`), `fullWidth`, `href` (renders `<a>`, otherwise `<button type="button">`), `disabled`, `onClick`. JSDoc on every prop.
+- A disabled link drops its `href` and `onClick` and gets `role="link"` + `aria-disabled="true"` (an `<a>` without `href` has no role). A `forced-colors` rule gives it `GrayText`, which a real disabled `<button>` gets for free.
+- Styles use only tokens: `button` type style (Jakarta 700, 16/20), `radius-s`, 1 px transparent border on every variant so sizes match, 2 px `--focus` ring with 2 px offset, `duration-fast` + `ease-out`. Summit hover uses the new `summit-hover` token (8:1 with `on-summit`). Secondary hover darkens the border to `ink-muted`, because `line-strong` on `bg-raised` is only 2.9:1 in light. Disabled uses `bg-subtle` + `ink-muted`.
+- Stories: Primary, Secondary, Summit, Ghost, Sizes, AsLink, Disabled, DisabledLink, WithIcon (the a11y addon only checks what a story renders). Shared `args` (label, `onClick: fn()`) on `meta`; `inline-radio` controls for `variant` and `size`.
+- Global `tags: ['autodocs']` and `parameters.layout: 'centered'` in `preview.tsx`. `TestBtn` deleted.
 
 Lessons so far:
 - A CSF file needs at least one **named export** (a story); only a default export gives "check your stories field".
 - `globalTypes`, `initialGlobals` and `decorators` are top-level keys of the preview object, not inside `parameters`.
 - `preview-head.html` must be `.html` and contain only head tags.
 - Layout around stories belongs in `parameters.layout`, not in a decorator wrapper.
+- CSS Modules rename classes at build time, so `className="button"` matches nothing. Always go through `styles[...]`; a missing key gives `undefined` in the class list.
+- `.button:hover` (two parts) beats `.button--summit` (one part). Give each variant its own hover rule, and put the disabled rules last so they win over hover.
+- React writes `data-foo={false}` as `data-foo="false"`, so an attribute selector still matches. Pass `undefined` to leave it out.
+- `min-height` counts the border and padding only with `box-sizing: border-box`.
+- `fn()` from `storybook/test` on `meta.args` logs every click in the Actions panel and can be asserted in `play` functions later. Never use `alert()` in a story.
 
 ## Next steps
-
-### Step 4: Button (first real component)
-Folder `src/components/Button/`: `Button.tsx`, `Button.module.css`, `Button.stories.tsx`, `index.ts`.
-- Props: `variant` = primary (ink fill) | secondary (outline, `line-strong` border) | summit (amber fill, `on-summit` text) | ghost; `size` = s | m | l (min height 36 / 44 / 56 px); `icon?`; `fullWidth?`; `href?` renders a real `<a>`, otherwise `<button type="button">`.
-- Styles use only `var(--...)`: label is `button` type style (Jakarta 700, 16/20), `radius-s` (2 px), focus ring 2 px `--focus` with 2 px offset, hover via `bg-raised` or darker fills, `duration-fast` + `ease-out`.
-- Stories: Primary, Secondary, Summit, Ghost, Sizes, AsLink, Disabled. `args` + `argTypes` (inline-radio controls), `onClick: fn()` from `storybook/test`.
-- JSDoc on every prop (shows in the autodocs table). Add `tags: ['autodocs']` globally in `preview.tsx`.
-- Delete `TestBtn`. Set `parameters.layout: 'centered'` globally.
-- Concepts: CSS Modules, args and controls, actions, autodocs, `satisfies Meta<typeof Button>`, `StoryObj<typeof meta>`.
 
 ### Step 5: Foundations docs
 - Extend `build-tokens.mjs` to emit one utility class per type style (`.pd-text-h1`, `.pd-text-video-title`...), with `text-transform: uppercase` for Teko titles and labels.
@@ -96,4 +98,4 @@ Folder `src/components/Button/`: `Button.tsx`, `Button.module.css`, `Button.stor
 ## Gotchas
 - TypeScript 7: Storybook's default docgen does not need the TS API, but if autodocs prop tables ever come up empty, check this first.
 - `src/styles/tokens.css` is generated; if Storybook shows unstyled stories after a fresh clone, run `npm run tokens`.
-- `npm run build` fails with "No inputs were found" until `src/` has TypeScript (fixed in step 4) and will be replaced in step 10.
+- `npm run build` is still the Vite app build; it gets replaced by a library build in step 10.
