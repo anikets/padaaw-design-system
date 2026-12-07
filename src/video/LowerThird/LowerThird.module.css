@@ -1,0 +1,56 @@
+/* Sized for a 1080 px canvas: video type styles, space-7 inner margin. */
+.panel {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-6) var(--space-7);
+    background-color: var(--overlay-scrim);
+    color: var(--overlay-ink);
+    border-radius: var(--radius-0);
+    box-shadow: var(--shadow-video);
+}
+
+/* Video type is large, so amber passes as text here: 28 px bold needs 3:1 */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    color: var(--summit);
+}
+.dot {
+    flex: none;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background-color: var(--summit);
+}
+.place {
+    margin: 0;
+}
+.figures {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.animate {
+    animation: enter var(--duration-slow) var(--ease-out) both;
+}
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-5));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate {
+        animation-name: fade;
+    }
+    @keyframes fade {
+        from {
+            opacity: 0;
+        }
+    }
+}

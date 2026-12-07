@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { FormatTable } from './blocks/FormatTable';
+
+<Meta title="Video and social/Formats" />
+
+# Formats and safe zones
+
+Every channel is in v1: Instagram Reels (9:16), YouTube (16:9), the website and co-branded posts. The canvases and safe zones live in `src/video/formats.ts`; import `formats`, `safeArea` and `typeScale` from the package in video code.
+
+The amber area is the safe zone. Keep text and logos inside it, because platforms cover the rest with captions, buttons and progress bars.
+
+Type sizes in the tokens are set for a 1080 px canvas. On other canvases multiply by `typeScale(format)`, which is based on the short side. The smallest text allowed on a 1080 px canvas is 28 px (`video-label`).
+
+<Unstyled>
+  <FormatTable />
+</Unstyled>
