@@ -24,6 +24,19 @@ const preview: Preview = {
     },
 
     layout: 'centered',
+
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          'Foundations',
+          ['Colours', 'Typography', 'Spacing and shape'],
+          'Brand',
+          'Components',
+          'Video and social',
+        ],
+      },
+    },
   },
 
   initialGlobals: {

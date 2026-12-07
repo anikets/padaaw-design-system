@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 import Button from './Button';
 
 const meta = {
+  title: 'Components/Button',
   component: Button,
   args: {
     text: 'Make my trek film',

@@ -1,0 +1,37 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { MotionTable, RadiusSamples, ShadowSamples, SpacingScale } from './blocks/ShapeBlocks';
+
+<Meta title="Foundations/Spacing and shape" />
+
+# Spacing and shape
+
+## Spacing
+A 4 px base.
+
+<Unstyled>
+  <SpacingScale />
+</Unstyled>
+
+## Radius
+Sharp by design: 0 for cards, images and video panels, 2 px for buttons, inputs and tags, 4 px at most. Only the app icon is rounded, because phones round it anyway.
+
+<Unstyled>
+  <RadiusSamples />
+</Unstyled>
+
+## Shadow
+Shadows are themed, so each one is shown in both themes.
+
+<Unstyled>
+  <ShadowSamples />
+</Unstyled>
+
+## Focus
+Every interactive component uses the same ring: `outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset);`.
+
+## Motion
+Snappy, not floaty: things land fast and stop hard. Hover a track to run it.
+
+<Unstyled>
+  <MotionTable />
+</Unstyled>

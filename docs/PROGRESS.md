@@ -54,11 +54,35 @@ Lessons so far:
 ## Next steps
 
 ### Step 5: Foundations docs
-- Extend `build-tokens.mjs` to emit one utility class per type style (`.pd-text-h1`, `.pd-text-video-title`...), with `text-transform: uppercase` for Teko titles and labels.
-- Optionally also emit `src/tokens/tokens.ts` (typed values) for docs blocks and canvas/WebGL code.
-- MDX pages in `src/docs/`: Introduction, Colours (table with light and dark swatches + usage), Typography (specimen per style), Spacing and shape. Small React doc blocks that read the tokens; wrap them in `<Unstyled>`.
-- Enable GitHub-style tables in MDX with `remark-gfm` via the addon-docs `mdxPluginOptions`.
-- Optional: brand the Storybook UI and docs with `storybook/theming` `create()` (manager.ts + `parameters.docs.theme`).
+Two parts. Part A turns the type styles and focus ring into CSS; Part B documents all the tokens in MDX pages.
+
+**Part A: type and focus tokens in CSS**
+- `build-tokens.mjs` emits variables for every type style in `type.groups`, in `:root`: `--text-<name>-size`, `--text-<name>-line`, `--text-<name>-weight`, and `--text-<name>-tracking` only when the style has `letterSpacing`.
+- It also emits one class per style, `.pd-text-<name>`, built from those variables (not from repeated raw values). Family is the style's own `family` if set, else the group's, always as `var(--font-<family>)`.
+- Uppercase comes from the data, not a list of names in the script: add `"textTransform": "uppercase"` in `tokens.json` to the styles whose usage says ALL CAPS (`display`, `h1`, `h2`, `h3`, `label`, `video-title`, `video-label`). Not `deva-title`: Devanagari has no case.
+- Why variables as well as classes: one media query can resize a style everywhere (the 96 px `display` won't fit a phone), a component can take one property without the rest (Stat in step 7), and canvas/video code can read them with `getComputedStyle`.
+- Add `focus-width` (2px) and `focus-offset` (2px) to `tokens.json` as theme-independent tokens, next to `radius`, with the list shape `{ name, value, usage }`. Emit them in `:root`.
+- Button: replace the four font lines with `composes: pd-text-button from global;` and use `var(--focus-width)` / `var(--focus-offset)` in `:focus-visible`. It must look the same as before.
+- Optional tidy-up in Button: size classes set local custom properties (`--button-height`, `--button-pad`) and `.button` uses them.
+- Keep local, not tokens: Button's min heights (36 / 44 / 56) and the 1 px border. Promote the heights only if another control (an Input) ever needs them.
+- Check: `npm run tokens`, then look for the variables and the 19 classes in `tokens.css`.
+
+**Part B: MDX pages**
+- `src/docs/Introduction.mdx` (`<Meta title="Introduction" />`): what Padaaw is, the tokens-only rule, the theme toolbar, a pointer to `docs/BRAND.md`. Short.
+- `src/docs/Colours.mdx` with a `ColourTable` block: per colour token the name, a light and a dark swatch, the hex values and `usage`. Paint swatches with `background: var(--<name>)` inside `<div data-theme="light">` and `<div data-theme="dark">` wrappers, so the page proves the CSS pipeline, aliases included.
+- `src/docs/Typography.mdx` with a `TypeSpecimen` block: a heading per group; per style the `sample` set with its `pd-text-<name>` class, its size, line height, weight and the variable names, plus `usage`.
+- `src/docs/Spacing.mdx` ("Spacing and shape"): a bar per `--space-*`, a box per radius, a card per shadow (in both theme wrappers, since shadows are themed).
+- Doc blocks live in `src/docs/blocks/`, read `tokens.json` directly (Vite imports JSON), and are wrapped in `<Unstyled>` so the docs page typography doesn't restyle them.
+- Titles: `Foundations/Colours`, `Foundations/Typography`, `Foundations/Spacing and shape`. Sidebar order with `parameters.options.storySort` in `preview.tsx`: Introduction, Foundations, Components.
+- GitHub-style tables in MDX: `npm i -D remark-gfm`, then in `main.ts` replace the `@storybook/addon-docs` addon string with `{ name, options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } } }`.
+- Add `"resolveJsonModule": true` to `tsconfig.app.json`; TypeScript then types the JSON for you, so no separate `tokens.ts` for now.
+- Concepts: MDX docs-only pages, `<Meta>`, custom doc blocks, `<Unstyled>`, scoped theming with `data-theme`, `storySort`, remark plugins, CSS Modules `composes`.
+
+Gotchas:
+- The `withTheme` decorator only runs when a story renders, so the theme toolbar does nothing on a docs-only page. The `data-theme` wrappers get around that.
+- Order of work: Part A and the Button refactor (commit), then Introduction + `remark-gfm` + `storySort`, then Colours, Typography, Spacing.
+
+Later, not in this step: branding the Storybook UI with `storybook/theming` `create()` (`manager.ts` + `parameters.docs.theme`).
 
 ### Step 6: Logo
 - `src/components/Logo/` with variants `mark | lockup | app-icon`, tones `ink | inverse | overlay | brand`, `accent` (amber dot), `size`, `title` (empty = decorative).

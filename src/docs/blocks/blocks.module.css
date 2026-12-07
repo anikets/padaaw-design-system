@@ -1,0 +1,135 @@
+/* Doc blocks render inside <Unstyled>, on Storybook's light docs page,
+   so each block sets its own light ground and text colour. */
+.block {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    margin: var(--space-6) 0;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    composes: pd-text-body-sm from global;
+}
+/* composes only works on a single class selector, so the label style is spelled out */
+.table th {
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-line);
+    font-weight: var(--text-label-weight);
+    letter-spacing: var(--text-label-tracking);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--line-strong);
+}
+.table td {
+    vertical-align: top;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--line);
+}
+
+.code {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+}
+.meta {
+    composes: pd-text-caption from global;
+    color: var(--ink-muted);
+    margin-top: var(--space-1);
+}
+
+/* A small patch of the theme's own background, so a swatch is seen on its ground */
+.ground {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: var(--space-2);
+    display: inline-block;
+}
+.swatch {
+    width: 72px;
+    height: 40px;
+    border: 1px solid var(--line);
+}
+
+.group {
+    margin-top: var(--space-7);
+}
+.groupTitle {
+    composes: pd-text-h3 from global;
+    margin: 0 0 var(--space-2);
+}
+.styleRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--line);
+}
+.sample {
+    margin: 0;
+    overflow-x: auto;
+}
+
+.bar {
+    height: 16px;
+    background: var(--summit);
+}
+
+.shapes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+}
+.shape {
+    width: 96px;
+    height: 96px;
+    background: var(--ink);
+}
+
+.themes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+.themePane {
+    background: var(--bg);
+    color: var(--ink);
+    padding: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+}
+.card {
+    width: 140px;
+    height: 96px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: var(--space-3);
+    box-sizing: border-box;
+}
+
+.track {
+    position: relative;
+    width: 240px;
+    height: 24px;
+    background: var(--bg-subtle);
+}
+.dot {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--summit);
+    transition-property: transform;
+}
+.track:hover .dot {
+    transform: translateX(216px);
+}
+@media (prefers-reduced-motion: reduce) {
+    .dot {
+        transition: none !important;
+    }
+}
