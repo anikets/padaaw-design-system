@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import Logo from './Logo';
 
 const meta = {
@@ -15,7 +16,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Mark: Story = {};
+export const Mark: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img', { name: 'Padaaw' })).toBeVisible();
+  },
+};
 
 export const Lockup: Story = {
   args: { variant: 'lockup', size: 64 },
@@ -64,6 +69,10 @@ export const Sizes: Story = {
 /** Decorative: hidden from screen readers because a visible name sits next to it. */
 export const Decorative: Story = {
   args: { size: 32, title: '' },
+  play: async ({ canvasElement, canvas }) => {
+    await expect(canvas.queryByRole('img')).toBeNull();
+    await expect(canvasElement.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  },
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
       <Logo {...args} />

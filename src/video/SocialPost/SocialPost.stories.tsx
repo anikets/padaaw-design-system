@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import SocialPost from './SocialPost';
 
 /** A neutral stand-in for a co-brand partner's logo. */
@@ -39,7 +40,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Reel: Story = {};
+/** The one-word title is wider than the 9:16 panel at 180 px, so it shrinks to fit. */
+export const Reel: Story = {
+  play: async ({ canvas }) => {
+    const title = canvas.getByRole('heading', { name: 'Kedarkantha' });
+    await document.fonts.ready;
+    await waitFor(() => expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth));
+  },
+};
 
 export const FeedPortrait: Story = {
   args: { format: 'feed-portrait', scale: 0.45 },

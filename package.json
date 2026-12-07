@@ -10,6 +10,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "contrast": "node scripts/check-contrast.mjs",
+    "check": "npm run contrast && npm run lint && npm run typecheck && npm test",
     "preview": "vite preview",
     "tokens": "node scripts/build-tokens.mjs",
     "brand": "node scripts/build-brand.mjs",
@@ -20,7 +23,8 @@
     "prebuild-storybook": "npm run tokens",
     "build-storybook": "storybook build",
     "pretest": "npm run tokens",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prebuild": "npm run tokens"
   },
   "dependencies": {

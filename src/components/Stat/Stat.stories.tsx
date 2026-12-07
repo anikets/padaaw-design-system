@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import Stat from './Stat';
 
 const meta = {
@@ -32,6 +33,9 @@ export const Video: Story = {
 /** Numbers use Indian digit grouping: 1,23,456. */
 export const IndianGrouping: Story = {
   args: { label: 'Steps', value: 123456, unit: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('1,23,456')).toBeVisible();
+  },
 };
 
 export const TextValue: Story = {

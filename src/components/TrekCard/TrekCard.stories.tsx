@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import TrekCard from './TrekCard';
 
 const meta = {
@@ -40,6 +41,12 @@ export const Default: Story = {};
 /** The whole card is one link; the accessible name is the title. */
 export const AsLink: Story = {
   args: { href: '#kedarkantha' },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Kedarkantha' });
+    await expect(link).toHaveAttribute('href', '#kedarkantha');
+    await expect(canvas.getByRole('heading', { level: 3, name: 'Kedarkantha' })).toBeVisible();
+    await expect(canvas.getByText('Easy-moderate')).toBeVisible();
+  },
 };
 
 export const Difficult: Story = {
