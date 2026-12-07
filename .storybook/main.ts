@@ -15,5 +15,7 @@ const config: StorybookConfig = {
     '@storybook/addon-mcp',
   ],
   framework: '@storybook/react-vite',
+  // Serves public/brand/*.svg at brand/... for the Logo files page
+  staticDirs: ['../public'],
 };
 export default config;

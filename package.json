@@ -12,6 +12,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "tokens": "node scripts/build-tokens.mjs",
+    "brand": "node scripts/build-brand.mjs",
     "tokens:watch": "node --watch-path=tokens --watch-path=scripts scripts/build-tokens.mjs",
     "prepare": "npm run tokens",
     "prestorybook": "npm run tokens",
