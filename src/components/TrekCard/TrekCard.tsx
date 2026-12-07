@@ -6,7 +6,7 @@ export type Difficulty = 'easy' | 'easy-moderate' | 'moderate' | 'moderate-diffi
 
 export type TrekStat = { label: string; value: number | string; unit?: string };
 
-type TrekCardProps = {
+export type TrekCardProps = {
   /** Trek name. Shown in Teko ALL CAPS. */
   title: string;
   /** Where it is: "Uttarakhand, Garhwal". */

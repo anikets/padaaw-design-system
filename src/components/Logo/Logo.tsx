@@ -6,7 +6,7 @@ import styles from './Logo.module.css';
 export type LogoVariant = 'mark' | 'lockup' | 'app-icon';
 export type LogoTone = 'ink' | 'inverse' | 'overlay' | 'brand';
 
-type LogoProps = {
+export type LogoProps = {
   /** `mark` is the glyph alone, `lockup` adds the wordmark, `app-icon` is the rounded brand-ink tile. */
   variant?: LogoVariant;
   /**

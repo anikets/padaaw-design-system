@@ -2,7 +2,7 @@ import styles from './Tag.module.css';
 
 export type TagTone = 'neutral' | 'summit' | 'success' | 'danger' | 'overlay';
 
-type TagProps = {
+export type TagProps = {
   /** The word on the tag. Shown in ALL CAPS. Colour is never the only signal, so the word must carry the meaning. */
   text: string;
   /** `neutral` for facts, `summit` for highlights, `success` and `danger` for states and grades, `overlay` on photos. */

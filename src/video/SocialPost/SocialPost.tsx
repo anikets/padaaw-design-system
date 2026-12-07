@@ -5,7 +5,7 @@ import { formats, safeArea, typeScale, type FormatId } from '../formats';
 import { useFitText } from '../useFitText';
 import styles from './SocialPost.module.css';
 
-type SocialPostProps = {
+export type SocialPostProps = {
   /** Canvas size and safe zone. See `formats`. */
   format: FormatId;
   /** Full-bleed photo. */

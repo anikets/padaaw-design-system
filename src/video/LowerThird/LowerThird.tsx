@@ -1,6 +1,6 @@
 import styles from './LowerThird.module.css';
 
-type LowerThirdProps = {
+export type LowerThirdProps = {
   /** Small amber line above the place, such as "Day 3 · Campsite". Shown in ALL CAPS. */
   eyebrow?: string;
   /** The place name. */

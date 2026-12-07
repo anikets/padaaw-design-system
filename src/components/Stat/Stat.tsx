@@ -3,7 +3,7 @@ import styles from './Stat.module.css';
 
 export type StatSize = 'compact' | 'web' | 'video';
 
-type StatProps = {
+export type StatProps = {
   /** What the figure is: "Altitude", "Distance". Shown in ALL CAPS above the figure. */
   label: string;
   /** The figure. Numbers get Indian digit grouping (1,23,456); strings are shown as they are. */
