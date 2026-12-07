@@ -1,0 +1,26 @@
+.stat {
+    /* Label colour as a custom property, so a parent (a lower third) can set it */
+    --stat-label-colour: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+}
+.stat--video {
+    --stat-label-colour: currentColor;
+    gap: var(--space-2);
+}
+
+.label {
+    color: var(--stat-label-colour);
+    margin: 0;
+}
+.value {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+/* Unit in the same style, smaller */
+.unit {
+    font-size: 0.6em;
+    text-transform: uppercase;
+}
