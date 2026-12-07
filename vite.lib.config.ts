@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: path.join(dirname, 'src/index.ts'),
+      entry: path.join(dirname, 'src/lib-entry.ts'),
       formats: ['es'],
       fileName: 'index',
       cssFileName: 'styles',

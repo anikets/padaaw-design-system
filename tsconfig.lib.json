@@ -10,5 +10,5 @@
     "outDir": "dist/types"
   },
   "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx", "src/docs"]
+  "exclude": ["src/**/*.stories.tsx", "src/docs", "src/lib-entry.ts"]
 }

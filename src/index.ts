@@ -1,7 +1,5 @@
-// Public API of padaaw-design-system.
-// Import the CSS once in the app: import 'padaaw-design-system/styles.css';
-// (tokens, type classes and component styles in one file).
-import './styles/tokens.css';
+// Public API of padaaw-design-system. Types are generated from this file.
+// The CSS ships separately: import 'padaaw-design-system/styles.css' once in the app.
 
 export { default as Button } from './components/Button';
 export type { ButtonProps } from './components/Button/Button';

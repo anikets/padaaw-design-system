@@ -13,6 +13,8 @@ npm i github:anikets/padaaw-design-system
 
 React 19 is a peer dependency.
 
+If npm warns that `padaaw-design-system` has install scripts not covered by `allowScripts`, that is the `prepare` build. Allow it with `npm install-scripts approve padaaw-design-system` if your npm blocks it.
+
 ## Use
 
 Import the CSS once, at the root of the app, then the components:
