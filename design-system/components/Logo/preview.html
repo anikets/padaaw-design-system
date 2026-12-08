@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" height=280 subtitle="mark, lockup, app icon; the four tones" -->
+<style>
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .pv-stack { display: grid; gap: var(--space-5); padding: var(--space-5); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+  .pv-ground { display: flex; align-items: center; padding: var(--space-4); }
+  .pv-ink { background: var(--ink); }
+  .pv-scrim { background: var(--brand-ink); }
+  /* brand is the black that never flips, so it sits on white in both themes */
+  .pv-paper { background: var(--overlay-ink); outline: 1px solid var(--line); }
+</style>
+<div id="root"></div>
+<script>
+  const { Logo } = window.Padaaw;
+  const h = React.createElement;
+  const ground = (cls, child) => h('div', { className: 'pv-ground ' + cls }, child);
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-stack' },
+      h('div', { className: 'pv-row' },
+        h(Logo, { variant: 'mark', size: 96 }),
+        h(Logo, { variant: 'lockup', size: 64 }),
+        h(Logo, { variant: 'app-icon', size: 96 }),
+        h(Logo, { variant: 'mark', size: 20 }),
+      ),
+      h('div', { className: 'pv-row' },
+        ground('', h(Logo, { variant: 'lockup', size: 40, tone: 'ink' })),
+        ground('pv-ink', h(Logo, { variant: 'lockup', size: 40, tone: 'inverse' })),
+        ground('pv-scrim', h(Logo, { variant: 'lockup', size: 40, tone: 'overlay' })),
+        ground('pv-paper', h(Logo, { variant: 'lockup', size: 40, tone: 'brand', accent: false })),
+      ),
+    ),
+  );
+</script>

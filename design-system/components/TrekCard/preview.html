@@ -1,0 +1,37 @@
+<!-- @dsCard group="Components" height=480 subtitle="with a photo and as a link; without a photo" -->
+<style>
+  body { margin: 0; background: var(--bg-subtle); color: var(--ink); font-family: var(--font-sans); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); padding: var(--space-5); }
+  .pv-row > * { width: 320px; }
+</style>
+<div id="root"></div>
+<script>
+  const { TrekCard } = window.Padaaw;
+  const h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-row' },
+      h(TrekCard, {
+        title: 'Kedarkantha',
+        region: 'Uttarakhand, Garhwal',
+        difficulty: 'easy-moderate',
+        imageSrc: '{{trek-photo}}',
+        href: '#kedarkantha',
+        stats: [
+          { label: 'Days', value: 6 },
+          { label: 'Distance', value: 20, unit: 'km' },
+          { label: 'Max altitude', value: 3810, unit: 'm' },
+        ],
+      }),
+      h(TrekCard, {
+        title: 'Rupin Pass',
+        region: 'Himachal Pradesh, Kinnaur',
+        difficulty: 'difficult',
+        stats: [
+          { label: 'Days', value: 8 },
+          { label: 'Distance', value: 52, unit: 'km' },
+          { label: 'Max altitude', value: 4650, unit: 'm' },
+        ],
+      }),
+    ),
+  );
+</script>

@@ -19,5 +19,6 @@ Tokens, React components and Storybook for Padaaw (trek GPS + photos into films)
 - Every text and border colour pair must pass WCAG AA in both themes. `npm run contrast` checks the pairs; add a pair there when a component uses a new one.
 - `public/brand/*.svg` are generated from `brand/*.json` by `npm run brand`, but committed. Never edit them by hand.
 - Run `npm run check` (contrast, lint, typecheck, story tests with axe) before a PR.
+- The Padaaw design system in Claude is a copy built by `npm run claude-ds` (see `docs/PROGRESS.md`). After a merged change to tokens, components, logos or `docs/BRAND.md`, offer to re-sync it, and keep `design-system/` in step.
 - Update `docs/PROGRESS.md` at the end of each step.
 - Writing style for docs and copy: natural, plain English; no em dashes.

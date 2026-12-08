@@ -88,6 +88,7 @@ Node 24 (`.nvmrc`).
 | `npm run storybook` | Storybook on port 6006 |
 | `npm run tokens` | `tokens/*.json` to `src/styles/tokens.css` (generated, gitignored; runs before storybook, test and build) |
 | `npm run brand` | `brand/*.json` to `public/brand/*.svg` (committed) |
+| `npm run claude-ds` | The files of the Padaaw design system in Claude, in `build/claude-design-system/` (see `docs/PROGRESS.md`) |
 | `npm run check` | Contrast check, lint, typecheck and every story as a browser test with axe |
 | `npm run contrast` | Every text and border pair against WCAG AA in both themes |
 | `npm test` | Stories as Vitest browser tests (needs `npx playwright install chromium` once) |
