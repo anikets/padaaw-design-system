@@ -1,0 +1,5 @@
+/* Padaaw fonts from Google Fonts (all Open Font License).
+   Teko 600: titles and figures. Plus Jakarta Sans 400-700: text and UI. Mukta 400/600: Devanagari text.
+   Import once in the app: import 'padaaw-design-system/fonts.css';
+   Or self-host the same families and weights and skip this file. */
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Teko:wght@600&display=swap');

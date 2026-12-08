@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { TypeSpecimen } from './blocks/TypeSpecimen';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+- **Teko 600** for titles and all figures, in ALL CAPS. It also covers Devanagari titles.
+- **Plus Jakarta Sans** for body, buttons and UI.
+- **Mukta** for Hindi and Marathi body text.
+
+Use a style with its class, `className="pd-text-h1"`, or in a CSS Module with `composes: pd-text-h1 from global;`. Each style is also a set of variables (`--text-h1-size`, `--text-h1-line`, `--text-h1-weight`, and `--text-h1-tracking` where it has one), so a media query can resize it everywhere.
+
+<Unstyled>
+  <TypeSpecimen />
+</Unstyled>

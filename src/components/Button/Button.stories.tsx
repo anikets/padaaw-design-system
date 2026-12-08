@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { expect, fireEvent, fn } from 'storybook/test';
 import Button from './Button';
 
 const meta = {
+  title: 'Components/Button',
   component: Button,
   args: {
     text: 'Make my trek film',
@@ -26,6 +27,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: { variant: 'primary' },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Make my trek film' });
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
+/** Keyboard: Tab reaches the button, Enter and Space both press it. */
+export const Keyboard: Story = {
+  args: { variant: 'primary' },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button');
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
 };
 
 export const Secondary: Story = {
@@ -56,10 +75,20 @@ export const AsLink: Story = {
     href: '#',
     variant: 'secondary',
   },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'See the route' })).toHaveAttribute('href', '#');
+  },
 };
 
 export const Disabled: Story = {
   args: { disabled: true },
+  play: async ({ args, canvas }) => {
+    const button = canvas.getByRole('button');
+    await expect(button).toBeDisabled();
+    // userEvent refuses to click a disabled element, so fire the event directly
+    await fireEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
 };
 
 export const DisabledLink: Story = {
@@ -68,6 +97,13 @@ export const DisabledLink: Story = {
     href: '#',
     variant: 'secondary',
     disabled: true,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const link = canvas.getByRole('link', { name: 'See the route' });
+    await expect(link).toHaveAttribute('aria-disabled', 'true');
+    await expect(link).not.toHaveAttribute('href');
+    await userEvent.click(link);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 

@@ -1,6 +1,6 @@
 import styles from './Button.module.css';
 
-type ButtonProps = {
+export type ButtonProps = {
   /** Label, in sentence case. */
   text: string;
   /** Visual style. `primary` for the main action, `summit` for the one amber call to action on a screen. */

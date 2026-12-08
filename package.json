@@ -1,49 +1,80 @@
 {
   "name": "padaaw-design-system",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./motion.json": "./tokens/motion.json",
+    "./brand/*": "./public/brand/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "public/brand"
+  ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/finish-build.mjs",
     "lint": "oxlint",
-    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "contrast": "node scripts/check-contrast.mjs",
+    "check": "npm run contrast && npm run lint && npm run typecheck && npm test",
     "tokens": "node scripts/build-tokens.mjs",
+    "brand": "node scripts/build-brand.mjs",
     "tokens:watch": "node --watch-path=tokens --watch-path=scripts scripts/build-tokens.mjs",
-    "prepare": "npm run tokens",
+    "prepare": "npm run build",
     "prestorybook": "npm run tokens",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm run tokens",
     "build-storybook": "storybook build",
     "pretest": "npm run tokens",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prebuild": "npm run tokens"
   },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
   "devDependencies": {
+    "@chromatic-com/storybook": "5.6.0",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-mcp": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
-    "storybook": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
-    "@chromatic-com/storybook": "5.6.0",
-    "@storybook/addon-vitest": "^10.6.9",
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/addon-mcp": "^10.6.9",
-    "vitest": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "playwright": "1.65.1"
+    "oxlint": "^1.94.0",
+    "playwright": "1.65.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^10.6.9",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "5.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Padaaw design system: tokens, React components, logo and video formats.",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

@@ -1,0 +1,35 @@
+.tag {
+    composes: pd-text-label from global;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-s);
+    white-space: nowrap;
+}
+
+.tag--neutral {
+    background-color: var(--bg-raised);
+    color: var(--ink);
+}
+.tag--summit {
+    background-color: var(--summit);
+    color: var(--on-summit);
+}
+/* success and danger are outlines: white text on these fills fails AA in dark */
+.tag--success {
+    background-color: var(--bg);
+    color: var(--success);
+    border-color: var(--success);
+}
+.tag--danger {
+    background-color: var(--bg);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+.tag--overlay {
+    background-color: var(--overlay-scrim);
+    color: var(--overlay-ink);
+}

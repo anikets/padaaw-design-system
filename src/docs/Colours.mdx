@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ColourTable } from './blocks/ColourTable';
+
+<Meta title="Foundations/Colours" />
+
+# Colours
+
+Black and white first, light theme first. **Summit amber** is the signature: the summit dot, the route line and highlights. It is a fill only; use `summit-ink` when amber has to be text. **Glacier blue** is the bold second colour for links, info and focus.
+
+In the dark theme amber and glacier are close in lightness (1.4:1), so they are never the only difference between two things.
+
+Each swatch below is painted with its CSS variable inside a `data-theme` wrapper, so the table shows the generated CSS, not a copy of the JSON.
+
+<Unstyled>
+  <ColourTable />
+</Unstyled>

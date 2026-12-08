@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Padaaw design system
+
+Padaaw (पड़ाव: a camp, a halt on a journey) turns trek GPS and photos into films where every photo sits where it was taken. This Storybook holds its tokens, React components and video formats.
+
+## How it fits together
+
+| Layer | Where | What it is |
+| --- | --- | --- |
+| Tokens | `tokens/tokens.json`, `tokens/motion.json` | The single source of truth for colour, type, spacing, shape and motion |
+| CSS | `tokens.css` (generated) | Every token as a `--variable`, plus one `.pd-text-<name>` class per type style |
+| Components | `src/components` | React components that use `var(--...)` only, never raw hex values or font names |
+| Video and social | `src/video`, `src/formats.ts` | Lower thirds and posts at real pixel sizes, with safe zones |
+
+## Rules
+- Components read tokens through CSS variables. Change a value in `tokens.json`, run `npm run tokens`, and everything follows.
+- Every text and border colour pair passes WCAG AA in both themes. `npm run contrast` checks it.
+- Light theme first. Set `data-theme="dark"` on any element to switch everything inside it. The toolbar above does this for stories.
+
+## Voice
+Short and punchy: "4 days. 20 km. One summit." Sentence case in UI; titles in ALL CAPS (Teko). See `docs/BRAND.md` for every brand decision.
