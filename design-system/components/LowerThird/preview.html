@@ -1,0 +1,29 @@
+<!-- @dsCard group="Video and social" height=340 subtitle="on a 1080 x 1350 frame, shown at 45%" -->
+<style>
+  body { margin: 0; background: var(--bg); }
+  .pv-frame { position: relative; width: 486px; height: 304px; overflow: hidden; margin: var(--space-4); }
+  .pv-canvas {
+    position: absolute; width: 1080px; height: 675px; transform: scale(0.45); transform-origin: 0 0;
+    background: center / cover no-repeat url('{{trek-photo}}');
+  }
+  .pv-safe { position: absolute; left: 64px; right: 64px; bottom: 64px; }
+</style>
+<div id="root"></div>
+<script>
+  const { LowerThird } = window.Padaaw;
+  const h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-frame' },
+      h('div', { className: 'pv-canvas' },
+        h('div', { className: 'pv-safe' },
+          h(LowerThird, {
+            eyebrow: 'Day 3 · Campsite',
+            place: 'Juda ka Talab',
+            figures: ['2,750 m', '4 km from the start'],
+            animate: false,
+          }),
+        ),
+      ),
+    ),
+  );
+</script>

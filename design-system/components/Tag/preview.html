@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" height=120 subtitle="neutral, summit, success, danger, overlay" -->
+<style>
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-5); }
+  .pv-photo { background: var(--overlay-scrim); padding: var(--space-3); }
+</style>
+<div id="root"></div>
+<script>
+  const { Tag } = window.Padaaw;
+  const h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-row' },
+      h(Tag, { text: 'Day 2' }),
+      h(Tag, { text: 'Summit day', tone: 'summit' }),
+      h(Tag, { text: 'Easy', tone: 'success' }),
+      h(Tag, { text: 'Difficult', tone: 'danger' }),
+      h('div', { className: 'pv-photo' }, h(Tag, { text: '3,810 m', tone: 'overlay' })),
+    ),
+  );
+</script>

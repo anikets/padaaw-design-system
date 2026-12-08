@@ -106,9 +106,16 @@ Lessons from steps 5 to 10 (worth reading before resuming):
 - `userEvent.click` refuses disabled elements; use `fireEvent` to prove that nothing happens.
 - Prove a test can fail before trusting it passes (the nameless-button probe, the wrong-grouping probe).
 
+## The Padaaw design system in Claude
+Filled on 8 Dec 2026 from `main@7fe5ef8`: https://claude.ai/artifact/Fe4saE2RsTZ8AuYi5aN1Ct (private to Aniket until shared). Claude reads it before designing anything for Padaaw.
+- **What it holds:** `tokens.json` (copied, with a `meta` block saying which commit it came from), a brand book (`design-system/README.md`), the 7 logo SVGs as uploads in a Logos group, and the 7 components with guidelines and live previews, from a React bundle on `window.Padaaw`.
+- **How it's built:** `npm run claude-ds` writes every file to `build/claude-design-system/project/` (gitignored). `vite.claude.config.ts` bundles `src/index.ts` as one IIFE script that reads React 18 from `window` (`scripts/claude/jsx-runtime.js` stands in for `react/jsx-runtime`). `scripts/build-claude-ds.mjs` adds the tokens, docs, previews, `index.d.ts`, and a `bundle.css` holding what the page doesn't generate from `tokens.json`: the font import, motion and `--text-*` variables, `.pd-text-*` classes, and the component styles.
+- **Hand-written sources:** `design-system/README.md` (the motion and format tables are filled in from code), `design-system/components/<Name>/README.md` and `preview.html`, `design-system/components/Cover/preview.html`, `design-system/assets/Logos/README.md`.
+- **Syncing again** after a change: run `npm run claude-ds`, then ask Claude to "re-sync the Padaaw design system in Claude from build/claude-design-system". Claude reads the artifact's index (`project/design-system.json`) right before, publishes only the changed files, and keeps any edits made on the page. New or changed logo files must be uploaded again, and their upload ids recorded in the index.
+- **Copies to keep in step:** a new component needs a guideline and preview under `design-system/components/` and an entry in `COMPONENTS` in `scripts/build-claude-ds.mjs`. A change to `docs/BRAND.md` usually needs the same change in `design-system/README.md`.
+
 ## What is left
 Planned but not done:
-- **Fill the Padaaw design system in Claude** (created, empty) from this repo: `tokens.json`, a brand book from `docs/BRAND.md`, `public/brand/*.svg`, component previews.
 - **Optional extras:** Indiahikes white-label theme (another entry in `color.themes`, plus a toolbar item); visual regression with Chromatic (addon installed); Storybook on GitHub Pages; branding the Storybook UI with `storybook/theming`.
 
 Gaps and follow-ups found while building:

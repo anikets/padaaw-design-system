@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" height=232 subtitle="primary, secondary, summit, ghost; sizes; disabled" -->
+<style>
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .pv-stack { display: grid; gap: var(--space-5); padding: var(--space-5); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+</style>
+<div id="root"></div>
+<script>
+  const { Button } = window.Padaaw;
+  const h = React.createElement;
+  const row = (...children) => h('div', { className: 'pv-row' }, ...children);
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-stack' },
+      row(
+        h(Button, { text: 'Make my trek film', variant: 'summit' }),
+        h(Button, { text: 'Upload photos' }),
+        h(Button, { text: 'See an example', variant: 'secondary' }),
+        h(Button, { text: 'Skip for now', variant: 'ghost' }),
+      ),
+      row(
+        h(Button, { text: 'Small', size: 's' }),
+        h(Button, { text: 'Medium', size: 'm' }),
+        h(Button, { text: 'Large', size: 'l', variant: 'summit' }),
+      ),
+      row(
+        h(Button, { text: 'Rendering…', disabled: true }),
+        h(Button, { text: 'Read the guide', variant: 'secondary', href: '#guide' }),
+      ),
+    ),
+  );
+</script>

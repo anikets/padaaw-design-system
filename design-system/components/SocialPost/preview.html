@@ -1,0 +1,28 @@
+<!-- @dsCard group="Video and social" height=470 subtitle="reel, square and YouTube at their real sizes, scaled down" -->
+<style>
+  body { margin: 0; background: var(--bg-subtle); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); padding: var(--space-5); }
+</style>
+<div id="root"></div>
+<script>
+  const { SocialPost } = window.Padaaw;
+  const h = React.createElement;
+  const post = {
+    imageSrc: '{{trek-photo}}',
+    eyebrow: 'Day 4 · Summit',
+    title: 'Kedarkantha',
+    subtitle: '4 days. 20 km. One summit.',
+    stats: [
+      { label: 'Days', value: 4 },
+      { label: 'Distance', value: 20, unit: 'km' },
+      { label: 'Summit', value: 3810, unit: 'm' },
+    ],
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-row' },
+      h(SocialPost, { ...post, format: 'reel', scale: 0.22 }),
+      h(SocialPost, { ...post, format: 'square', scale: 0.22 }),
+      h(SocialPost, { ...post, format: 'youtube', scale: 0.2 }),
+    ),
+  );
+</script>

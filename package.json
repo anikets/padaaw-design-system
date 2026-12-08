@@ -38,6 +38,7 @@
     "check": "npm run contrast && npm run lint && npm run typecheck && npm test",
     "tokens": "node scripts/build-tokens.mjs",
     "brand": "node scripts/build-brand.mjs",
+    "claude-ds": "npm run tokens && vite build --config vite.claude.config.ts && tsc -p tsconfig.lib.json && node scripts/build-claude-ds.mjs",
     "tokens:watch": "node --watch-path=tokens --watch-path=scripts scripts/build-tokens.mjs",
     "prepare": "npm run build",
     "prestorybook": "npm run tokens",

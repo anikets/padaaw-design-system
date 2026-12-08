@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" height=200 subtitle="web and compact; numbers in Indian grouping" -->
+<style>
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  .pv-stack { display: grid; gap: var(--space-6); padding: var(--space-5); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-7); }
+</style>
+<div id="root"></div>
+<script>
+  const { Stat } = window.Padaaw;
+  const h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'pv-stack' },
+      h('div', { className: 'pv-row' },
+        h(Stat, { label: 'Max altitude', value: 3810, unit: 'm' }),
+        h(Stat, { label: 'Distance', value: 20, unit: 'km' }),
+        h(Stat, { label: 'Elevation gain', value: 123456, unit: 'm' }),
+      ),
+      h('div', { className: 'pv-row' },
+        h(Stat, { label: 'Days', value: 6, size: 'compact' }),
+        h(Stat, { label: 'Distance', value: 20.4, unit: 'km', size: 'compact' }),
+        h(Stat, { label: 'Moving time', value: '6:42', unit: 'h', size: 'compact' }),
+      ),
+    ),
+  );
+</script>
